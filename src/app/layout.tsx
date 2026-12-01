@@ -1,10 +1,8 @@
 import type { Metadata } from 'next';
 import { Fraunces, DM_Sans } from 'next/font/google';
 import './globals.css';
-import { CartProvider } from '@/context/CartContext';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
-import { CartDrawer } from '@/components/cart/CartDrawer';
 
 const fraunces = Fraunces({
   subsets: ['latin', 'vietnamese'],
@@ -23,7 +21,7 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   title: 'SWEET — Playful Editorial Pâtisserie | Since 2026',
   description:
-    'A little sweetness, a little happiness. Tự tay phối hộp Macaron 6 bánh, cân Macaron Mini 150g, đặt Bento Cake cá nhân hóa, Cannelé và Bánh Dứa thủ công tại TP.HCM.',
+    'A little sweetness, a little happiness. Tiệm bánh ngọt thủ công tại Hòa Hưng, TP.HCM — giới thiệu menu Macaron hộp 6 bánh, Macaron Mini 150g, Bento Cake, Cannelé và Bánh Dứa.',
 };
 
 export default function RootLayout({
@@ -34,12 +32,9 @@ export default function RootLayout({
   return (
     <html lang="vi" className={`${fraunces.variable} ${dmSans.variable}`}>
       <body>
-        <CartProvider>
-          <Header />
-          <CartDrawer />
-          <main style={{ flex: 1 }}>{children}</main>
-          <Footer />
-        </CartProvider>
+        <Header />
+        <main style={{ flex: 1 }}>{children}</main>
+        <Footer />
       </body>
     </html>
   );

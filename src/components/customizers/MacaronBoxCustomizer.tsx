@@ -1,17 +1,15 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import React, { useMemo, useState } from 'react';
 import { Check, Plus, X } from 'lucide-react';
-import { CartItem, MacaronBoxAllocation, Product, ProductFlavor } from '@/types/sweet';
-import { RealisticMacaronSvg } from '@/components/brand/BrandMotifs';
+import { MacaronBoxAllocation, Product, ProductFlavor } from '@/types/sweet';
+import { RealisticMacaronSvg, BestSellerSeal } from '@/components/brand/BrandMotifs';
 import { formatVND } from '@/lib/format';
-import { useCart } from '@/context/CartContext';
-import { AnimatedCurrency, Reveal } from '@/components/motion/Reveal';
+import { Reveal } from '@/components/motion/Reveal';
+import { DirectContactActionPanel } from '@/components/shop/DirectContactActionPanel';
 
 interface Props {
   product: Product;
-  editingItem?: CartItem;
 }
 
 export function computeMacaronBoxAllocations(
@@ -29,9 +27,7 @@ export function computeMacaronBoxAllocations(
   }));
 }
 
-export function MacaronBoxCustomizer({ product, editingItem }: Props) {
-  const router = useRouter();
-  const { addItem, replaceItem } = useCart();
+export function MacaronBoxCustomizer({ product }: Props) {
   const availableFlavors = useMemo(
     () => (product.flavors || []).filter((f) => f.available),
     [product.flavors]
@@ -43,14 +39,6 @@ export function MacaronBoxCustomizer({ product, editingItem }: Props) {
   const [dragOverSlotIdx, setDragOverSlotIdx] = useState<number | null>(null);
   const [draggingFlavorId, setDraggingFlavorId] = useState<string | null>(null);
   const [feedbackMsg, setFeedbackMsg] = useState<string | null>(null);
-  const [addedSuccess, setAddedSuccess] = useState(false);
-
-  useEffect(() => {
-    if (editingItem && editingItem.customization.type === 'macaron-box') {
-      setSelectedIds(editingItem.customization.allocations.map((a) => a.flavorId));
-      setQuantity(editingItem.quantity);
-    }
-  }, [editingItem]);
 
   const selectedFlavors = useMemo(
     () =>
@@ -156,44 +144,19 @@ export function MacaronBoxCustomizer({ product, editingItem }: Props) {
     setSelectedIds((prev) => [...prev, droppedId]);
   };
 
-  const handleSubmitToCart = () => {
-    if (allocations.length === 0) {
-      showTransientNotice('Bạn chọn ít nhất 1 vị cho hộp bánh nhé.');
-      return;
-    }
-
-    const payload = {
-      productId: product.id,
-      productSlug: product.slug,
-      productName: product.name,
-      unitLabel: product.unitLabel,
-      unitPrice: product.price,
-      quantity,
-      thumbnail: product.primaryImage,
-      customization: {
-        type: 'macaron-box' as const,
-        totalPieces: 6 as const,
-        allocations,
-      },
-    };
-
-    if (editingItem) {
-      replaceItem(editingItem.cartItemId, payload);
-      router.push('/cart');
-      return;
-    }
-
-    addItem(payload, true);
-    setAddedSuccess(true);
-    window.setTimeout(() => setAddedSuccess(false), 1800);
-  };
-
-  // Unique signature key so changing combination triggers staggered drop choreography
   const mixSignature = selectedIds.join('-');
+
+  const summaryText = useMemo(() => {
+    const flavorDesc =
+      allocations.length > 0
+        ? allocations.map((a) => `${a.flavorName} (${a.count} cái)`).join(' + ')
+        : 'Chưa chọn vị cụ thể';
+    return `Chào SWEET, mình muốn hỏi bánh ${product.name.replace(/\u00A0/g, ' ')} — Số lượng: ${quantity} hộp (${flavorDesc}).`;
+  }, [allocations, product.name, quantity]);
 
   return (
     <div className="customizer-layout">
-      {/* LEFT: Interactive Box of 6 with Tactile Depth & Drop Choreography */}
+      {/* LEFT: Interactive Box of 6 */}
       <Reveal yOffset={20} className="customizer-sticky-col">
         <div
           onDragOver={(e) => {
@@ -225,7 +188,7 @@ export function MacaronBoxCustomizer({ product, editingItem }: Props) {
             }}
           >
             <span style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--color-ink-soft)' }}>
-              Hộp 6 bánh
+              Phối thử hộp 6 bánh
             </span>
             <span style={{ fontSize: '0.82rem', color: 'var(--color-ink-muted)' }}>
               Đã chọn {selectedFlavors.length}/3 vị
@@ -372,15 +335,22 @@ export function MacaronBoxCustomizer({ product, editingItem }: Props) {
       {/* RIGHT: Product Info & Flavors */}
       <Reveal delayMs={90} yOffset={20} style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
         <div>
-          <h1 className="font-display" style={{ fontSize: 'var(--text-h1)' }}>
-            {product.name}
-          </h1>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px' }}>
+            <h1 className="font-display" style={{ fontSize: 'var(--text-h1)' }}>
+              {product.name}
+            </h1>
+            {product.isBestSeller && (
+              <span style={{ flexShrink: 0 }}>
+                <BestSellerSeal size={54} />
+              </span>
+            )}
+          </div>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', marginTop: '8px', flexWrap: 'wrap' }}>
             <span style={{ fontSize: '1.5rem', fontWeight: 700, whiteSpace: 'nowrap' }}>
               {formatVND(product.price)}
             </span>
             <span style={{ color: 'var(--color-ink-muted)', fontSize: '0.92rem', whiteSpace: 'nowrap' }}>
-              / {product.unitLabel}
+              / {product.unitLabel} (Giá tham khảo)
             </span>
           </div>
           <p style={{ marginTop: '12px', color: 'var(--color-ink-soft)', fontSize: '0.96rem', lineHeight: 1.6 }}>
@@ -389,14 +359,7 @@ export function MacaronBoxCustomizer({ product, editingItem }: Props) {
         </div>
 
         {allocations.length > 0 && (
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: '8px',
-              paddingBottom: '4px',
-            }}
-          >
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', paddingBottom: '4px' }}>
             {allocations.map((alloc) => (
               <span
                 key={alloc.flavorId}
@@ -428,7 +391,7 @@ export function MacaronBoxCustomizer({ product, editingItem }: Props) {
                   }}
                 />
                 <span>
-                  {alloc.flavorName}: <strong>{alloc.count} cái</strong>
+                  {alloc.flavorName}: <strong>{alloc.count}&nbsp;cái</strong>
                 </span>
                 <button
                   type="button"
@@ -472,7 +435,7 @@ export function MacaronBoxCustomizer({ product, editingItem }: Props) {
               marginBottom: '12px',
             }}
           >
-            <h2 style={{ fontSize: '0.96rem', fontWeight: 700 }}>Chọn vị bánh</h2>
+            <h2 style={{ fontSize: '0.96rem', fontWeight: 700 }}>Thử chọn vị bánh</h2>
             <span style={{ fontSize: '0.8rem', color: 'var(--color-ink-muted)' }}>
               Tối đa 3 vị
             </span>
@@ -563,76 +526,21 @@ export function MacaronBoxCustomizer({ product, editingItem }: Props) {
           </div>
         </div>
 
-        <div
-          style={{
-            paddingTop: '18px',
-            borderTop: '1px solid var(--color-border-strong)',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '16px',
+        <DirectContactActionPanel
+          unitPrice={product.price}
+          quantity={quantity}
+          onChangeQuantity={setQuantity}
+          inStock={product.inStock}
+          storageGuide={product.storageGuide}
+          summaryTextToCopy={summaryText}
+          onBeforeCopyValidate={() => {
+            if (allocations.length === 0) {
+              showTransientNotice('Bạn chọn thử ít nhất 1 vị vào hộp trước khi sao chép nhé.');
+              return false;
+            }
+            return true;
           }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                border: '1px solid var(--color-border-strong)',
-                borderRadius: '8px',
-                backgroundColor: 'var(--color-cream-elevated)',
-              }}
-            >
-              <button
-                type="button"
-                onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                style={{ width: '40px', height: '40px', border: 'none', background: 'none', fontSize: '1.1rem' }}
-              >
-                −
-              </button>
-              <span key={quantity} className="animate-pop" style={{ minWidth: '36px', textAlign: 'center', fontWeight: 600 }}>
-                {quantity}
-              </span>
-              <button
-                type="button"
-                onClick={() => setQuantity((q) => q + 1)}
-                style={{ width: '40px', height: '40px', border: 'none', background: 'none', fontSize: '1.1rem' }}
-              >
-                +
-              </button>
-            </div>
-
-            <div style={{ textAlign: 'right' }}>
-              <span style={{ fontSize: '0.82rem', color: 'var(--color-ink-muted)', marginRight: '8px' }}>
-                Tạm tính
-              </span>
-              <AnimatedCurrency
-                value={product.price * quantity}
-                formatter={formatVND}
-                style={{ fontSize: '1.45rem', fontWeight: 700 }}
-              />
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={handleSubmitToCart}
-            disabled={!product.inStock}
-            className="btn btn-primary"
-            style={{ width: '100%', paddingBlock: '14px', fontSize: '0.96rem' }}
-          >
-            {!product.inStock
-              ? 'Tạm hết bánh'
-              : editingItem
-              ? 'Lưu thay đổi'
-              : addedSuccess
-              ? 'Đã thêm vào giỏ hàng ✓'
-              : 'Thêm vào giỏ hàng'}
-          </button>
-
-          <p style={{ fontSize: '0.8rem', color: 'var(--color-ink-muted)' }}>
-            {product.storageGuide}
-          </p>
-        </div>
+        />
       </Reveal>
     </div>
   );

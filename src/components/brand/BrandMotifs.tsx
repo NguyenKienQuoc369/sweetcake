@@ -241,6 +241,116 @@ export function SparkleDoodle({
 }
 
 /**
+ * Handcrafted Scalloped Patisserie "Best Seller" Wax/Sticker Seal
+ * Designed like a real French bakery packaging stamp (never a generic AI pill badge).
+ */
+export function BestSellerSeal({
+  size = 62,
+  className = '',
+}: {
+  size?: number;
+  className?: string;
+}) {
+  // Generate a smooth 14-scallop rosette path around center (44, 44)
+  const cx = 44;
+  const cy = 44;
+  const lobes = 14;
+  const rOuter = 40.5;
+  const rInner = 36.2;
+  const points: string[] = [];
+  const totalSteps = lobes * 2;
+
+  for (let i = 0; i < totalSteps; i++) {
+    const angle = (i * Math.PI) / lobes;
+    const r = i % 2 === 0 ? rOuter : rInner;
+    const x = (cx + r * Math.cos(angle)).toFixed(2);
+    const y = (cy + r * Math.sin(angle)).toFixed(2);
+    points.push(`${x},${y}`);
+  }
+
+  // Build smooth quadratic curves through midpoints for soft pastry-cutter scallops
+  const coords = points.map((p) => p.split(',').map(Number));
+  let d = '';
+  for (let i = 0; i < coords.length; i++) {
+    const curr = coords[i];
+    const next = coords[(i + 1) % coords.length];
+    const midX = ((curr[0] + next[0]) / 2).toFixed(2);
+    const midY = ((curr[1] + next[1]) / 2).toFixed(2);
+    if (i === 0) {
+      const prev = coords[coords.length - 1];
+      const startX = ((prev[0] + curr[0]) / 2).toFixed(2);
+      const startY = ((prev[1] + curr[1]) / 2).toFixed(2);
+      d += `M ${startX} ${startY} `;
+    }
+    d += `Q ${curr[0].toFixed(2)} ${curr[1].toFixed(2)} ${midX} ${midY} `;
+  }
+  d += 'Z';
+
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 88 88"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={`bestseller-seal ${className}`}
+      aria-label="Best Seller"
+    >
+      {/* Soft contact shadow */}
+      <circle cx="45.5" cy="46.5" r="38" fill="rgba(23, 23, 23, 0.16)" />
+      {/* Scalloped Butter Seal */}
+      <path d={d} fill="#F2D66D" stroke="#171717" strokeWidth="1.6" strokeLinejoin="round" />
+      {/* Inner Stitched Patisserie Ring */}
+      <circle
+        cx="44"
+        cy="44"
+        r="31.5"
+        stroke="#171717"
+        strokeWidth="1"
+        strokeDasharray="2.4 2.4"
+        opacity="0.7"
+      />
+      {/* Tiny 4-point star at top */}
+      <path
+        d="M44 17.5L45.1 20.4L48 21.5L45.1 22.6L44 25.5L42.9 22.6L40 21.5L42.9 20.4L44 17.5Z"
+        fill="#171717"
+      />
+      {/* Editorial Serif Italic Typography */}
+      <text
+        x="44"
+        y="43"
+        textAnchor="middle"
+        fill="#171717"
+        style={{
+          fontFamily: 'var(--font-display), Georgia, serif',
+          fontStyle: 'italic',
+          fontWeight: 700,
+          fontSize: '13.5px',
+          letterSpacing: '-0.01em',
+        }}
+      >
+        Best
+      </text>
+      <text
+        x="44"
+        y="57.5"
+        textAnchor="middle"
+        fill="#171717"
+        style={{
+          fontFamily: 'var(--font-display), Georgia, serif',
+          fontStyle: 'italic',
+          fontWeight: 700,
+          fontSize: '13.5px',
+          letterSpacing: '-0.01em',
+        }}
+      >
+        Seller
+      </text>
+    </svg>
+  );
+}
+
+/**
  * Tactile multi-layered Macaron SVG (top domed shell, ruffled pied/feet, ganache filling, bottom shell)
  * Used in Macaron Box & Macaron Mini Customizers so macarons have distinct pastry depth — never plain circles.
  */

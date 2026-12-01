@@ -1,42 +1,39 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, Check, Plus } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Product } from '@/types/sweet';
 import { formatVND } from '@/lib/format';
-import { useCart } from '@/context/CartContext';
+import { BestSellerSeal } from '@/components/brand/BrandMotifs';
 
 export function ProductCard({ product }: { product: Product }) {
-  const { addItem } = useCart();
-  const [quickAdded, setQuickAdded] = useState(false);
-
   const isCustomizable = product.customizerType !== 'standard';
 
-  const handleQuickAddStandard = (e: React.MouseEvent) => {
-    e.preventDefault();
-    if (!product.inStock) return;
-    addItem(
-      {
-        productId: product.id,
-        productSlug: product.slug,
-        productName: product.name,
-        unitLabel: product.unitLabel,
-        unitPrice: product.price,
-        quantity: 1,
-        thumbnail: product.primaryImage,
-        customization: { type: 'standard' },
-      },
-      true
-    );
-    setQuickAdded(true);
-    window.setTimeout(() => setQuickAdded(false), 1400);
-  };
+  const ctaLabel =
+    product.customizerType === 'macaron-box' || product.customizerType === 'macaron-mini'
+      ? 'Phối thử vị'
+      : product.customizerType === 'bento-cake'
+      ? 'Xem mẫu bánh'
+      : 'Xem chi tiết';
 
   return (
     <article className="product-card">
       <Link href={`/products/${product.slug}`} className="product-card-media">
-        <img src={product.primaryImage} alt={product.name} loading="lazy" />
+        <img src={product.primaryImage} alt={product.name} loading="lazy" decoding="async" />
+        {product.isBestSeller && (
+          <span
+            style={{
+              position: 'absolute',
+              top: '10px',
+              right: '10px',
+              zIndex: 2,
+              display: 'inline-flex',
+            }}
+          >
+            <BestSellerSeal size={56} />
+          </span>
+        )}
       </Link>
 
       <div className="product-card-body">
@@ -81,31 +78,14 @@ export function ProductCard({ product }: { product: Product }) {
             >
               Tạm hết
             </span>
-          ) : isCustomizable ? (
+          ) : (
             <Link
               href={`/products/${product.slug}`}
-              className="btn btn-butter btn-sm"
+              className={`btn btn-sm ${isCustomizable ? 'btn-butter' : 'btn-outline'}`}
               style={{ padding: '7px 14px', fontSize: '0.8rem' }}
             >
-              Chọn bánh <ArrowUpRight size={14} />
+              {ctaLabel} <ArrowUpRight size={14} />
             </Link>
-          ) : (
-            <button
-              type="button"
-              onClick={handleQuickAddStandard}
-              className="btn btn-primary btn-sm"
-              style={{ padding: '7px 14px', fontSize: '0.8rem' }}
-            >
-              {quickAdded ? (
-                <>
-                  <Check size={14} /> Đã thêm
-                </>
-              ) : (
-                <>
-                  <Plus size={14} /> Thêm giỏ
-                </>
-              )}
-            </button>
           )}
         </div>
       </div>

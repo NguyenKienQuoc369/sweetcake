@@ -43,7 +43,7 @@ export async function POST(request: NextRequest) {
     const message =
       err instanceof Error
         ? err.message
-        : 'Không thể tính khoảng cách giao hàng. Vui lòng thử lại.';
+        : 'Không thể tính khoảng cách đến tiệm. Vui lòng thử lại.';
     return NextResponse.json({ error: message }, { status: 422 });
   }
 }

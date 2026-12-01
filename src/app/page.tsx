@@ -4,7 +4,12 @@ import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import { getRepository } from '@/lib/db/repository';
 import { BENTO_DESIGNS } from '@/data/catalog';
 import { ProductCard } from '@/components/shop/ProductCard';
-import { DaisyIcon, DaisyDivider, BentoHeartDoodle } from '@/components/brand/BrandMotifs';
+import {
+  DaisyIcon,
+  DaisyDivider,
+  BentoHeartDoodle,
+  BestSellerSeal,
+} from '@/components/brand/BrandMotifs';
 import { Reveal } from '@/components/motion/Reveal';
 import { getGoogleMapsUrl } from '@/lib/format';
 
@@ -128,11 +133,26 @@ export default async function HomePage() {
                   href="/products/macaron-box-6"
                   style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}
                 >
-                  <div className="editorial-frame" style={{ aspectRatio: '4 / 5' }}>
+                  <div
+                    className="editorial-frame"
+                    style={{ aspectRatio: '4 / 5', position: 'relative' }}
+                  >
                     <img
-                      src="/images/products/macaron-box-6.jpg"
+                      src="/images/products/macaron-box-6.webp"
                       alt="Macaron hộp 6 cái"
+                      decoding="async"
                     />
+                    <span
+                      style={{
+                        position: 'absolute',
+                        top: '12px',
+                        right: '12px',
+                        zIndex: 2,
+                        display: 'inline-flex',
+                      }}
+                    >
+                      <BestSellerSeal size={62} />
+                    </span>
                   </div>
                   <div
                     style={{
@@ -163,7 +183,7 @@ export default async function HomePage() {
                     style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}
                   >
                     <div className="editorial-frame" style={{ aspectRatio: '1 / 1' }}>
-                      <img src="/images/bento/bento-12.jpg" alt="Bento Cake SWEET" />
+                      <img src="/images/bento/bento-12.webp" alt="Bento Cake SWEET" decoding="async" />
                     </div>
                     <div
                       style={{
@@ -186,7 +206,7 @@ export default async function HomePage() {
                     style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}
                   >
                     <div className="editorial-frame" style={{ aspectRatio: '4 / 3' }}>
-                      <img src="/images/products/cannele.png" alt="Cannelé SWEET" />
+                      <img src="/images/products/cannele.webp" alt="Cannelé SWEET" decoding="async" />
                     </div>
                     <div
                       style={{
@@ -335,8 +355,8 @@ export default async function HomePage() {
                   Bento Cake nhỏ&nbsp;xinh
                 </h3>
                 <p style={{ fontSize: '0.92rem', color: 'var(--color-ink-soft)', lineHeight: 1.6 }}>
-                  Ổ bánh kem nhỏ vừa đủ cho một hai người, viết đôi dòng chúc mừng hoặc vẽ lại từ
-                  tấm ảnh bạn gửi cho&nbsp;tiệm.
+                  Ổ bánh kem nhỏ vừa đủ cho một hai người, chọn nhanh từ các mẫu có sẵn hoặc nhắn
+                  mẫu riêng bạn thích cho&nbsp;tiệm.
                 </p>
                 <div style={{ marginTop: 'auto', paddingTop: '8px' }}>
                   <Link href="/products/bento-cake" className="editorial-link" style={{ fontSize: '0.88rem' }}>
@@ -395,18 +415,16 @@ export default async function HomePage() {
                       borderRadius: '14px',
                     }}
                   >
-                    <img src={bento.image} alt={bento.name} loading="lazy" />
+                    <img src={bento.image} alt={`Bento Cake ${bento.code}`} loading="lazy" />
                   </div>
                   <span
                     style={{
                       fontSize: '0.84rem',
+                      fontWeight: 600,
                       color: 'var(--color-ink-soft)',
-                      whiteSpace: 'nowrap',
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
                     }}
                   >
-                    {bento.code} · {bento.name}
+                    {bento.code}
                   </span>
                 </Link>
               </Reveal>
@@ -415,7 +433,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 5. ORDERING NOTE BANNER */}
+      {/* 5. STORE VISIT & DIRECT CONTACT BANNER */}
       <section className="sweet-section" style={{ paddingBottom: '88px' }}>
         <div className="sweet-container">
           <Reveal yOffset={24} scale={0.985}>
@@ -436,15 +454,19 @@ export default async function HomePage() {
                   <DaisyIcon size={26} />
                 </div>
                 <h2 className="font-display" style={{ fontSize: 'var(--text-h2)' }}>
-                  Đặt bánh trước, thanh toán khi&nbsp;nhận.
+                  Ghé tiệm chọn bánh hoặc nhắn tụi&nbsp;mình.
                 </h2>
                 <p style={{ fontSize: '0.96rem', color: 'var(--color-ink-soft)', lineHeight: 1.6 }}>
-                  Tụi mình sẽ gọi điện xác nhận lại mẫu bánh và giờ giao ngay sau khi nhận đơn. Bạn
-                  chỉ thanh toán trực tiếp lúc cầm hộp bánh trên tay&nbsp;nhé.
+                  Bạn có thể phối thử vị bánh ngay trên web để xem giá tham khảo, rồi ghé góc nhỏ Hòa
+                  Hưng hoặc nhắn Facebook, Zalo, gọi <strong>035&nbsp;566&nbsp;4768</strong> để tụi mình chuẩn bị
+                  sẵn mẻ bánh mới&nbsp;nhé.
                 </p>
-                <div style={{ paddingTop: '6px' }}>
-                  <Link href="/shop" className="btn btn-primary">
-                    Đặt bánh ngay <ArrowUpRight size={17} />
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', paddingTop: '6px' }}>
+                  <Link href="/lien-he" className="btn btn-primary">
+                    Địa chỉ &amp; Liên hệ tiệm <ArrowUpRight size={17} />
+                  </Link>
+                  <Link href="/shop" className="btn btn-butter">
+                    Xem menu bánh
                   </Link>
                 </div>
               </div>
@@ -457,10 +479,10 @@ export default async function HomePage() {
                 }}
               >
                 <div className="editorial-frame" style={{ aspectRatio: '1 / 1', borderRadius: '14px' }}>
-                  <img src="/images/products/macaron-mini-blue.png" alt="Macaron Mini SWEET" />
+                  <img src="/images/products/macaron-mini-blue.webp" alt="Macaron Mini SWEET" loading="lazy" decoding="async" />
                 </div>
                 <div className="editorial-frame" style={{ aspectRatio: '1 / 1', borderRadius: '14px' }}>
-                  <img src="/images/products/banh-dua.jpg" alt="Bánh dứa SWEET" />
+                  <img src="/images/products/banh-dua.webp" alt="Bánh dứa SWEET" loading="lazy" decoding="async" />
                 </div>
               </div>
             </div>

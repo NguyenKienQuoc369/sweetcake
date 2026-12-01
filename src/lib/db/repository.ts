@@ -82,6 +82,10 @@ class PortableJsonRepository implements SweetRepository {
               price: saved.price,
               inStock: saved.inStock,
               stockCount: saved.stockCount,
+              isBestSeller:
+                typeof saved.isBestSeller === 'boolean'
+                  ? saved.isBestSeller
+                  : seedProd.isBestSeller,
             };
           });
           if (
@@ -89,6 +93,18 @@ class PortableJsonRepository implements SweetRepository {
             '58 Đồng Nai, phường Hòa Hưng, Quận 10, Ho Chi Minh City, Vietnam'
           ) {
             parsed.settings.storeAddress = DEFAULT_STORE_SETTINGS.storeAddress;
+          }
+          if (!parsed.settings.storePhone || parsed.settings.storePhone === '0909 202 658') {
+            parsed.settings.storePhone = DEFAULT_STORE_SETTINGS.storePhone;
+          }
+          if (
+            !parsed.settings.storeZalo ||
+            parsed.settings.storeZalo === 'https://zalo.me/0909202658'
+          ) {
+            parsed.settings.storeZalo = DEFAULT_STORE_SETTINGS.storeZalo;
+          }
+          if (!parsed.settings.storeFacebook) {
+            parsed.settings.storeFacebook = DEFAULT_STORE_SETTINGS.storeFacebook;
           }
           global.__sweetStoreMemory = parsed;
           return parsed;

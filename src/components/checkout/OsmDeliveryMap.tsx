@@ -108,17 +108,6 @@ export default function OsmDeliveryMap({
     const originLat = routeResult?.originLatitude ?? DEFAULT_SWEET_STORE_ORIGIN.latitude;
     const originLng = routeResult?.originLongitude ?? DEFAULT_SWEET_STORE_ORIGIN.longitude;
 
-    L.circle([originLat, originLng], {
-      radius: maxDeliveryDistanceKm * 1000,
-      color: '#684638',
-      weight: 1.2,
-      opacity: 0.35,
-      dashArray: '5 5',
-      fillColor: '#E9B9C2',
-      fillOpacity: 0.06,
-      interactive: false,
-    }).addTo(group);
-
     L.marker([originLat, originLng], {
       icon: createPinIcon('#684638'),
     })
@@ -130,7 +119,7 @@ export default function OsmDeliveryMap({
       .addTo(group);
 
     if (routeResult) {
-      const lineColor = routeResult.eligible ? '#296B4B' : '#B43838';
+      const lineColor = '#296B4B';
       const coords =
         routeResult.routeCoordinates && routeResult.routeCoordinates.length > 1
           ? routeResult.routeCoordinates
@@ -150,7 +139,7 @@ export default function OsmDeliveryMap({
         icon: createPinIcon(lineColor),
       })
         .bindPopup(
-          `<strong>Điểm giao (${routeResult.distanceKm} km)</strong><br/>${routeResult.formattedAddress}`
+          `<strong>Vị trí của bạn (${routeResult.distanceKm} km)</strong><br/>${routeResult.formattedAddress}`
         )
         .addTo(group);
 

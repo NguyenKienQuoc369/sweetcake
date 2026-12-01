@@ -1,53 +1,22 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { CartItem, Product } from '@/types/sweet';
+import React, { useMemo, useState } from 'react';
+import { Product } from '@/types/sweet';
 import { formatVND } from '@/lib/format';
-import { useCart } from '@/context/CartContext';
-import { AnimatedCurrency, Reveal } from '@/components/motion/Reveal';
+import { Reveal } from '@/components/motion/Reveal';
+import { DirectContactActionPanel } from '@/components/shop/DirectContactActionPanel';
 
 interface Props {
   product: Product;
-  editingItem?: CartItem;
 }
 
-export function StandardProductOrder({ product, editingItem }: Props) {
-  const router = useRouter();
-  const { addItem, replaceItem } = useCart();
+export function StandardProductOrder({ product }: Props) {
   const [quantity, setQuantity] = useState<number>(4);
-  const [addedSuccess, setAddedSuccess] = useState<boolean>(false);
 
-  useEffect(() => {
-    if (editingItem && editingItem.customization.type === 'standard') {
-      setQuantity(editingItem.quantity);
-    }
-  }, [editingItem]);
-
-  const handleAddToCart = () => {
-    const payload = {
-      productId: product.id,
-      productSlug: product.slug,
-      productName: product.name,
-      unitLabel: product.unitLabel,
-      unitPrice: product.price,
-      quantity,
-      thumbnail: product.primaryImage,
-      customization: {
-        type: 'standard' as const,
-      },
-    };
-
-    if (editingItem) {
-      replaceItem(editingItem.cartItemId, payload);
-      router.push('/cart');
-      return;
-    }
-
-    addItem(payload, true);
-    setAddedSuccess(true);
-    window.setTimeout(() => setAddedSuccess(false), 1800);
-  };
+  const summaryText = useMemo(
+    () => `Chào SWEET, mình muốn hỏi ${product.name} — Số lượng: ${quantity} cái.`,
+    [product.name, quantity]
+  );
 
   return (
     <div className="customizer-layout">
@@ -60,7 +29,7 @@ export function StandardProductOrder({ product, editingItem }: Props) {
             aspectRatio: '4 / 5',
           }}
         >
-          <img src={product.primaryImage} alt={product.name} />
+          <img src={product.primaryImage} alt={product.name} decoding="async" />
         </div>
       </Reveal>
 
@@ -69,12 +38,12 @@ export function StandardProductOrder({ product, editingItem }: Props) {
           <h1 className="font-display" style={{ fontSize: 'var(--text-h1)' }}>
             {product.name}
           </h1>
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', marginTop: '8px' }}>
-            <span style={{ fontSize: '1.5rem', fontWeight: 700 }}>
+          <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', marginTop: '8px', flexWrap: 'wrap' }}>
+            <span style={{ fontSize: '1.5rem', fontWeight: 700, whiteSpace: 'nowrap' }}>
               {formatVND(product.price)}
             </span>
-            <span style={{ color: 'var(--color-ink-muted)', fontSize: '0.92rem' }}>
-              / {product.unitLabel}
+            <span style={{ color: 'var(--color-ink-muted)', fontSize: '0.92rem', whiteSpace: 'nowrap' }}>
+              / {product.unitLabel} (Giá tham khảo)
             </span>
           </div>
           <p style={{ marginTop: '14px', color: 'var(--color-ink-soft)', fontSize: '0.96rem', lineHeight: 1.6 }}>
@@ -84,7 +53,7 @@ export function StandardProductOrder({ product, editingItem }: Props) {
 
         <div>
           <span style={{ fontSize: '0.82rem', color: 'var(--color-ink-muted)' }}>
-            Chọn nhanh số lượng
+            Tính nhanh theo số lượng
           </span>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '8px' }}>
             {[1, 4, 6, 10].map((presetQty) => (
@@ -100,76 +69,14 @@ export function StandardProductOrder({ product, editingItem }: Props) {
           </div>
         </div>
 
-        <div
-          style={{
-            paddingTop: '18px',
-            borderTop: '1px solid var(--color-border-strong)',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '16px',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                border: '1px solid var(--color-border-strong)',
-                borderRadius: '8px',
-                backgroundColor: 'var(--color-cream-elevated)',
-              }}
-            >
-              <button
-                type="button"
-                onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                style={{ width: '40px', height: '40px', border: 'none', background: 'none', fontSize: '1.1rem' }}
-              >
-                −
-              </button>
-              <span key={quantity} className="animate-pop" style={{ minWidth: '36px', textAlign: 'center', fontWeight: 600 }}>
-                {quantity}
-              </span>
-              <button
-                type="button"
-                onClick={() => setQuantity((q) => q + 1)}
-                style={{ width: '40px', height: '40px', border: 'none', background: 'none', fontSize: '1.1rem' }}
-              >
-                +
-              </button>
-            </div>
-
-            <div style={{ textAlign: 'right' }}>
-              <span style={{ fontSize: '0.82rem', color: 'var(--color-ink-muted)', marginRight: '8px' }}>
-                Tạm tính
-              </span>
-              <AnimatedCurrency
-                value={product.price * quantity}
-                formatter={formatVND}
-                style={{ fontSize: '1.45rem', fontWeight: 700 }}
-              />
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={handleAddToCart}
-            disabled={!product.inStock}
-            className="btn btn-primary"
-            style={{ width: '100%', paddingBlock: '14px', fontSize: '0.96rem' }}
-          >
-            {!product.inStock
-              ? 'Tạm hết bánh'
-              : editingItem
-              ? 'Cập nhật số lượng'
-              : addedSuccess
-              ? 'Đã thêm vào giỏ hàng ✓'
-              : 'Thêm vào giỏ hàng'}
-          </button>
-
-          <p style={{ fontSize: '0.8rem', color: 'var(--color-ink-muted)' }}>
-            {product.storageGuide}
-          </p>
-        </div>
+        <DirectContactActionPanel
+          unitPrice={product.price}
+          quantity={quantity}
+          onChangeQuantity={setQuantity}
+          inStock={product.inStock}
+          storageGuide={product.storageGuide}
+          summaryTextToCopy={summaryText}
+        />
       </Reveal>
     </div>
   );

@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { MapPin, Phone, Clock, ArrowUpRight } from 'lucide-react';
+import { MapPin, Phone, Clock, MessageCircle, ArrowUpRight } from 'lucide-react';
 import { SweetLogo, DaisyIcon } from '@/components/brand/BrandMotifs';
 import { getGoogleMapsUrl } from '@/lib/format';
 
@@ -50,7 +50,7 @@ export function Footer() {
               Macaron Mini — Hộp 150g (90.000₫)
             </Link>
             <Link href="/products/bento-cake" style={{ fontSize: '0.92rem' }}>
-              Bento Cake — Tự chọn & Gửi mẫu (80.000₫)
+              Bento Cake — Mẫu có sẵn &amp; Mẫu riêng (80.000₫)
             </Link>
             <Link href="/products/cannele" style={{ fontSize: '0.92rem' }}>
               Cannelé Nhỏ Xinh (15.000₫)
@@ -60,10 +60,10 @@ export function Footer() {
             </Link>
           </div>
 
-          {/* Store & Delivery Info */}
+          {/* Store & Direct Contact Info */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             <h3 style={{ fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--color-chocolate)' }}>
-              Tiệm & Chính sách đặt bánh
+              Địa chỉ &amp; Liên hệ tiệm
             </h3>
             <a
               href={getGoogleMapsUrl()}
@@ -86,16 +86,45 @@ export function Footer() {
             </a>
             <div style={{ display: 'flex', gap: '8px', fontSize: '0.9rem', color: 'var(--color-ink-soft)' }}>
               <Clock size={17} style={{ flexShrink: 0, marginTop: '3px' }} />
-              <span>08:30 – 21:00 mỗi ngày · Giao hàng tối đa 20 km</span>
+              <span>08:30 – 21:00 mỗi&nbsp;ngày</span>
             </div>
             <div style={{ display: 'flex', gap: '8px', fontSize: '0.9rem', color: 'var(--color-ink-soft)' }}>
               <Phone size={17} style={{ flexShrink: 0, marginTop: '3px' }} />
-              <span>Thanh toán trực tiếp khi nhận bánh (Không thu cọc online)</span>
+              <span>
+                Gọi điện / Zalo:{' '}
+                <a
+                  href="tel:0355664768"
+                  style={{ textDecoration: 'underline', textUnderlineOffset: '3px', fontWeight: 600 }}
+                >
+                  035 566 4768
+                </a>{' '}
+                ·{' '}
+                <a
+                  href="https://zalo.me/0355664768"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ textDecoration: 'underline', textUnderlineOffset: '3px' }}
+                >
+                  Mở Zalo
+                </a>
+              </span>
+            </div>
+            <div style={{ display: 'flex', gap: '8px', fontSize: '0.9rem', color: 'var(--color-ink-soft)' }}>
+              <MessageCircle size={17} style={{ flexShrink: 0, marginTop: '3px' }} />
+              <a
+                href="https://www.facebook.com/profile.php?id=61596700867664"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ textDecoration: 'underline', textUnderlineOffset: '3px' }}
+              >
+                Nhắn tin qua Facebook SWEET{' '}
+                <ArrowUpRight size={13} style={{ display: 'inline', verticalAlign: 'middle' }} />
+              </a>
             </div>
           </div>
         </div>
 
-        {/* Bottom Copyright + Admin Link */}
+        {/* Bottom Copyright + Showcase Compliance Notice */}
         <div
           style={{
             paddingTop: '24px',
@@ -108,14 +137,18 @@ export function Footer() {
             color: 'var(--color-ink-muted)',
           }}
         >
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-            <DaisyIcon size={15} />
-            <span>© 2026 SWEET Pâtisserie · Playful Editorial Pâtisserie.</span>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              <DaisyIcon size={15} />
+              <span>© 2026 SWEET Pâtisserie · Playful Editorial Pâtisserie.</span>
+            </div>
+            <span style={{ fontSize: '0.76rem' }}>
+              Website giới thiệu sản phẩm và bảng giá tham khảo tại cửa hàng — không thực hiện giao dịch hay đặt hàng trực tuyến trên&nbsp;website.
+            </span>
           </div>
           <div style={{ display: 'flex', gap: '18px' }}>
-            <Link href="/orders">Tra cứu đơn hàng</Link>
-            <Link href="/cart">Giỏ hàng</Link>
-            <Link href="/admin">Admin Dashboard</Link>
+            <Link href="/shop">Menu bánh</Link>
+            <Link href="/lien-he">Địa chỉ &amp; Liên hệ</Link>
           </div>
         </div>
       </div>

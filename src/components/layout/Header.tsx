@@ -3,9 +3,8 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ShoppingBag, Menu, X, MapPin } from 'lucide-react';
+import { Menu, X, MapPin, MessageCircle } from 'lucide-react';
 import { SweetLogo, DaisyIcon } from '@/components/brand/BrandMotifs';
-import { useCart } from '@/context/CartContext';
 import { getGoogleMapsUrl } from '@/lib/format';
 
 const NAV_LINKS = [
@@ -14,12 +13,11 @@ const NAV_LINKS = [
   { href: '/products/macaron-box-6', label: 'Macaron hộp 6' },
   { href: '/products/macaron-mini-150g', label: 'Macaron Mini' },
   { href: '/products/bento-cake', label: 'Bento Cake' },
-  { href: '/orders', label: 'Tra cứu đơn' },
+  { href: '/lien-he', label: 'Ghé tiệm' },
 ];
 
 export function Header() {
   const pathname = usePathname();
-  const { totalItems, openDrawer, badgePulseKey } = useCart();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -144,40 +142,19 @@ export function Header() {
         </nav>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          {/* Restored Playful Tactile Butter Cart Button + Animated Pulse Badge! */}
-          <button
-            key={badgePulseKey > 0 ? `cart-btn-${badgePulseKey}` : 'cart-btn-0'}
-            type="button"
-            onClick={openDrawer}
-            className={`btn btn-butter btn-sm ${badgePulseKey > 0 ? 'animate-cart-pulse' : ''}`}
+          {/* Playful Tactile Butter Contact Button */}
+          <Link
+            href="/lien-he"
+            className="btn btn-butter btn-sm"
             style={{
               padding: '8px 14px',
-              gap: '8px',
+              gap: '7px',
             }}
-            aria-label={`Mở giỏ hàng (${totalItems} sản phẩm)`}
+            aria-label="Liên hệ và xem địa chỉ tiệm SWEET"
           >
-            <ShoppingBag size={16} />
-            <span className="hide-xs">Giỏ bánh</span>
-            <span
-              key={badgePulseKey}
-              className="animate-pop"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                minWidth: '22px',
-                height: '22px',
-                paddingInline: '6px',
-                borderRadius: '999px',
-                backgroundColor: 'var(--color-ink)',
-                color: 'var(--color-cream)',
-                fontSize: '0.75rem',
-                fontWeight: 700,
-              }}
-            >
-              {totalItems}
-            </span>
-          </button>
+            <MessageCircle size={16} />
+            <span className="hide-xs">Liên hệ tiệm</span>
+          </Link>
 
           <button
             type="button"
@@ -277,14 +254,6 @@ export function Header() {
             >
               <MapPin size={14} /> 58 Đ. Đồng Nai, Hòa Hưng (Google Maps)
             </a>
-
-            <Link
-              href="/admin"
-              onClick={() => setMobileMenuOpen(false)}
-              style={{ color: 'var(--color-ink-muted)' }}
-            >
-              Admin
-            </Link>
           </div>
         </div>
       </div>

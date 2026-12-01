@@ -23,10 +23,7 @@ export interface ProductFlavor {
 export interface BentoDesign {
   id: string;
   code: string;
-  name: string;
-  vibe: string;
   image: string;
-  accentTag: string;
 }
 
 export interface Product {
@@ -49,6 +46,7 @@ export interface Product {
   inStock: boolean;
   stockCount: number;
   featured: boolean;
+  isBestSeller?: boolean;
 }
 
 export interface MacaronBoxAllocation {
@@ -171,6 +169,9 @@ export interface StoreSettings {
   storeName: string;
   storeAddress: string;
   storePhone: string;
+  storeZalo?: string;
+  storeFacebook?: string;
+  storeInstagram?: string;
   storeEmail: string;
   maxDeliveryDistanceKm: number;
   enableStorePickup: boolean;

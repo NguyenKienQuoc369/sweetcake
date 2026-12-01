@@ -2,7 +2,7 @@
   "name": "sweet-patisserie",
   "version": "1.0.0",
   "private": true,
-  "description": "SWEET — Playful Editorial Pâtisserie E-Commerce (Since 2026)",
+  "description": "SWEET — Playful Editorial Pâtisserie Showcase (Since 2026)",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

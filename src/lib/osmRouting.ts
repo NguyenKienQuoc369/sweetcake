@@ -251,7 +251,7 @@ export async function reverseGeocodeVietnamOSM(
   };
 
   if (data.address?.country_code && data.address.country_code.toLowerCase() !== 'vn') {
-    throw new Error('SWEET chỉ hỗ trợ giao bánh trong lãnh thổ Việt Nam.');
+    throw new Error('Bản đồ chỉ hỗ trợ tra cứu lộ trình trong lãnh thổ Việt Nam.');
   }
 
   const prefix = mapOsmTypePrefix(data.osm_type);
@@ -360,7 +360,7 @@ export async function validateDeliveryRouteOSM({
   }
 
   if (place.address?.country_code && place.address.country_code.toLowerCase() !== 'vn') {
-    throw new Error('SWEET chỉ hỗ trợ giao bánh cho địa chỉ nằm tại Việt Nam.');
+    throw new Error('Bản đồ chỉ hỗ trợ tra cứu địa điểm nằm tại Việt Nam.');
   }
 
   const destLat = Number(place.lat);
@@ -379,7 +379,7 @@ export async function validateDeliveryRouteOSM({
   });
 
   if (!routeRes.ok) {
-    throw new Error('Chưa thể tính khoảng cách giao hàng lúc này. Bạn vui lòng thử lại nhé.');
+    throw new Error('Chưa thể tính lộ trình lúc này. Bạn vui lòng thử lại nhé.');
   }
 
   const routeData = (await routeRes.json()) as {
@@ -427,8 +427,6 @@ export async function validateDeliveryRouteOSM({
     distanceKm,
     durationText,
     maxAllowedKm,
-    reason: eligible
-      ? `Hợp lệ giao bánh (${distanceKm} km / tối đa ${maxAllowedKm} km).`
-      : `Cách tiệm ${distanceKm} km, vượt quá phạm vi giao bánh tối đa ${maxAllowedKm} km.`,
+    reason: `Khoảng cách đường bộ tới tiệm khoảng ${distanceKm} km.`,
   };
 }

@@ -583,6 +583,17 @@ li {
   transform: scale(1.04);
 }
 
+.bestseller-seal {
+  transform: rotate(-9deg);
+  transition: transform var(--motion-normal) var(--ease-spring);
+  pointer-events: none;
+}
+
+.product-card:hover .bestseller-seal,
+.editorial-frame:hover .bestseller-seal {
+  transform: rotate(-1deg) scale(1.07);
+}
+
 .product-card-body {
   padding: 16px 16px 18px;
   display: flex;
