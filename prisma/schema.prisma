@@ -1,0 +1,53 @@
+// =====================================================================
+// SWEET Pâtisserie — Prisma Schema Blueprint
+// Compatible with Neon, Vercel Postgres, Supabase, PlanetScale, Railway.
+// =====================================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum OrderStatus {
+  PROCESSING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+model SweetProduct {
+  id        String   @id
+  slug      String   @unique
+  sortOrder Int      @default(0) @map("sort_order")
+  payload   Json
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("sweet_products")
+}
+
+model SweetOrder {
+  id            String      @id
+  status        OrderStatus @default(PROCESSING)
+  customerPhone String      @map("customer_phone")
+  customerEmail String      @map("customer_email")
+  totalAmount   Int         @map("total_amount")
+  payload       Json
+  createdAt     DateTime    @default(now()) @map("created_at")
+  updatedAt     DateTime    @updatedAt @map("updated_at")
+
+  @@index([status])
+  @@index([createdAt(sort: Desc)])
+  @@map("sweet_orders")
+}
+
+model SweetSetting {
+  id        String   @id @default("default")
+  payload   Json
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("sweet_settings")
+}
