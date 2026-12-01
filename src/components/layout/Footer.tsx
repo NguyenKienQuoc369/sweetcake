@@ -140,7 +140,7 @@ export function Footer() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
               <DaisyIcon size={15} />
-              <span>© 2026 SWEET Pâtisserie · Playful Editorial Pâtisserie.</span>
+              <span>© 2026 SWEET CAKE · 58 Đ. Đồng Nai, Cư xá Bắc Hải, Hòa Hưng, TP.HCM.</span>
             </div>
             <span style={{ fontSize: '0.76rem' }}>
               Website giới thiệu sản phẩm và bảng giá tham khảo tại cửa hàng — không thực hiện giao dịch hay đặt hàng trực tuyến trên&nbsp;website.
